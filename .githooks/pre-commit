@@ -1,0 +1,11 @@
+#!/bin/sh
+# Secret guard: block commits containing likely secrets (gitleaks, staged diff).
+# Enable per clone:  git config core.hooksPath .githooks
+# Requires gitleaks: brew install gitleaks   (config: .gitleaks.toml)
+set -eu
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "[secret-guard] gitleaks is not installed; refusing to commit unscanned." >&2
+  echo "[secret-guard] Install with: brew install gitleaks" >&2
+  exit 1
+fi
+exec gitleaks git --staged --redact --no-banner

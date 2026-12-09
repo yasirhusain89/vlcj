@@ -7,3 +7,16 @@ test.raw
 *.iml
 .classpath
 .project
+
+# Secrets / credentials — never commit (guarded by gitleaks; see .githooks/pre-commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service.json
+*.keystore
+*.jks

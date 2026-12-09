@@ -1,0 +1,17 @@
+title = "gitleaks config — default rules plus placeholder/example allowlist"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Template/example files carry dummy values by design (`!.env.example` pattern)."
+paths = [
+  '''(^|/)\.env\.example$''',
+  '''\.example\.json$''',
+  '''\.example\.toml$''',
+  '''\.example\.ya?ml$''',
+]
+regexes = [
+  '''(?i)example[-_ ]?(key|secret|token|password)''',
+  '''(?i)(placeholder|changeme|your[-_][a-z0-9-]*[-_]here)''',
+]
